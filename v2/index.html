@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InScope | Serviços Audiovisuais</title>
+<meta name="description" content="Transmissões ao vivo, podcasts e filmes corporativos. Produtora audiovisual de Florianópolis, SC.">
+<meta property="og:title" content="InScope | Serviços Audiovisuais">
+<meta property="og:image" content="https://lucasgabrielom.github.io/inscope-site/v2/assets/sv1.webp">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/logo-branco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: moldura escura, figura que invade a seção de cima, painel de 8 cards, carrossel, portfólio, contato, rodapé. */
+:root{--preto:#000;--noite:#13171a;--carvao:#191919;--gelo:#e3e3e3;--cinza:#5c5c5c;--branco:#fff;
+--t:"Archivo",Arial,sans-serif;--c:"Hanken Grotesk","Segoe UI",sans-serif;--s:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--noite);font:400 16px/1.3 var(--c);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}a{color:inherit}
+h1,h2{font-family:var(--t);font-weight:700;text-wrap:balance}
+h2{font-size:40px;line-height:1.1}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
+.w{width:min(1300px,100% - 40px);margin-inline:auto}
+.olho{font-weight:700;font-size:18px;line-height:1.15;display:flex;align-items:center;gap:10px}
+.olho::before{content:"";flex:none;width:30px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:204px;min-height:69px;padding:0 30px;border:2px solid currentColor;background:transparent;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .3s var(--s),background-color .2s,color .2s}
+.claro:hover{background:#fff;color:#000}.escuro:hover{background:var(--noite);color:#fff}
+@media(hover:hover){.btn:hover{transform:translateY(-8px)}}
+
+.text{background:#0b0b0b url(assets/textura.webp) center/cover;color:#fff;padding:40px}
+.quadro{background:rgba(0,0,0,.43)}
+.hero .quadro{min-height:max(620px,min(794px,calc(100svh - 106px)));display:grid;grid-template-columns:minmax(0,378px) minmax(0,778px);gap:60px;align-items:center;justify-content:start;padding:20px clamp(20px,4.3vw,84px)}
+.hero .marca{width:min(100%,330px);justify-self:center}
+.hero .olho{gap:10px}.hero .olho::before{display:none}.hero .olho::after{content:"";width:200px;height:1px;background:#fff9;flex:0 1 200px}
+h1{font-size:clamp(34px,4.2vw,60px);line-height:1.1;margin-top:14px}
+.hero p.tx{margin:18px 0 38px;max-width:760px}
+
+.sobre{background:var(--gelo);color:var(--cinza);position:relative}
+.sobre .w{display:grid;grid-template-columns:minmax(0,610fr) minmax(0,690fr);min-height:min(845px,calc(50.5vw + 75px))}
+.sobre .txt{align-self:center;padding:24px 24px min(150px,11vw) 0}
+.sobre h2{margin:20px 0 34px}.sobre .txt p.tx{max-width:540px}
+.fig{position:relative;pointer-events:none}
+.fig img{position:absolute;bottom:120px;right:-20px;width:min(772px,53vw);height:auto;max-width:none;filter:drop-shadow(38px 26px 34px #0005)}
+
+.serv{background:var(--carvao);position:relative;padding-bottom:125px}
+.painel{background:var(--gelo);padding:40px;margin-top:-125px;box-shadow:0 0 50px rgba(0,0,0,.32);position:relative;top:-125px;margin-bottom:-125px;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.card{height:280px;perspective:1000px;position:relative;cursor:pointer}
+.card .vira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--s)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;color:#fff;background:#000 center/cover}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.36)}
+.face h3{position:relative;font:600 21px/1.3 var(--t);text-transform:uppercase;text-shadow:0 1px 10px #000}
+.tras{transform:rotateY(180deg);background:#000;gap:22px}
+.tras p{font-weight:700;font-size:18px;line-height:1.2}
+.tras button{border:2px solid #fff;border-radius:3px;background:#000;min-height:44px;padding:0 20px;cursor:pointer;transition:background-color .2s,color .2s}
+.tras button:hover{background:#fff;color:#000}
+.card.on .vira{transform:rotateY(180deg)}
+.card:not(.on) .tras button{pointer-events:none}
+.card:focus-within .vira{transform:rotateY(180deg)}
+.card:focus-within .tras button{pointer-events:auto}
+@media(hover:hover){.card:hover .vira{transform:rotateY(180deg)}.card:hover .tras button{pointer-events:auto}}
+
+.locais{padding-block:140px;text-align:center}
+.locais .olho{justify-content:center}.locais .olho::after{content:"";width:30px;height:2px;background:currentColor;flex:none}
+.locais h2{margin:18px 0 40px}
+.janela{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.janela.arr{cursor:grabbing}
+.trilho{display:flex;width:max-content;will-change:transform}
+.trilho li{flex:none;width:clamp(190px,18vw,270px);height:230px;display:grid;place-items:center;padding-inline:clamp(20px,2.6vw,42px)}
+.trilho img{max-height:150px;width:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;transition:transform .3s var(--s)}
+@media(hover:hover){.trilho li:hover img{transform:scale(1.08)}}
+.pontos{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:14px}
+.pontos button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.pontos svg{width:14px;height:14px;fill:#5c5c5c}
+
+.port{background:linear-gradient(90deg,#aaa,#e0e0e0);position:relative}
+.port .w{min-height:718px;display:grid;grid-template-columns:minmax(0,690fr) minmax(0,610fr)}
+.port .fig img{bottom:0;left:calc((min(1300px,100vw - 40px) - 100vw)/2);transform:none;height:792px;filter:grayscale(1) drop-shadow(30px 0 34px #0005)}
+.port .txt{align-self:center}.port h2{margin:20px 0 34px}.port .tx{margin-bottom:34px;max-width:540px}
+
+.cont .quadro{display:grid;grid-template-columns:minmax(0,646px) minmax(0,1fr);gap:40px;padding:94px clamp(20px,5.7vw,81px) 120px}
+.cont h2{font-size:clamp(34px,4.2vw,60px);margin:10px 0 18px}.cont .tx{max-width:600px}
+form{border:1px solid #fff5;border-radius:5px;padding:30px;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form label{display:block;min-width:0}form .tudo{grid-column:1/-1}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input,textarea{width:100%;background:var(--noite);border:1px solid #6b7074;border-radius:5px;color:#fff;padding:14px 16px;min-height:53px;font-size:16px}
+textarea{min-height:115px;resize:vertical;display:block}
+::placeholder{color:#b4b9bd;opacity:1}
+form button{grid-column:1/-1;min-height:48px;border:0;border-radius:3px;background:var(--gelo);color:var(--noite);font-weight:700;cursor:pointer;transition:background-color .2s}
+form button:hover{background:#fff}
+#aviso{grid-column:1/-1;min-height:1.3em}#aviso a{font-weight:700;display:inline-flex;min-height:44px;align-items:center}
+.fone{position:relative;perspective:1500px;min-width:0}
+.cel{position:absolute;right:0;top:-20px;text-align:left;width:min(100%,390px);height:790px;background:#050505;border-radius:58px;padding:14px;transform:rotateY(-13deg) rotateX(3deg) rotate(1.5deg);transform-origin:50% 60%;box-shadow:inset 0 0 0 2px #77797c,inset 0 0 0 5px #1b1c1e,9px 4px 0 -1px #8c8e91,12px 5px 0 -1px #2b2c2e,30px 40px 60px #000a}
+.ecra{height:100%;border-radius:45px;background:#fff;color:#111;overflow:hidden;display:flex;flex-direction:column}
+.st{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 6px;font-weight:700;font-size:15px}
+.st i{width:24px;height:12px;border:1.5px solid #111;border-radius:4px;padding:1.5px}.st i::before{content:"";display:block;width:70%;height:100%;background:#111;border-radius:1px}
+.cab{display:flex;align-items:center;gap:12px;padding:10px 18px 14px;border-bottom:1px solid #e1e1e1}
+.ava{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #ccc;display:grid;place-items:center;flex:none}.ava img{width:33px}
+.cab b{display:block;line-height:1.15}.cab span{font-size:13px;color:#646464}
+.conv{flex:1;background:#f1f1f1;padding:18px 16px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end;overflow:hidden}
+.conv .dia{align-self:center;font-size:13px;color:#666}
+.bal{align-self:flex-end;background:#111;color:#fff;border-radius:20px 20px 5px 20px;padding:12px 16px;max-width:86%;font-size:15px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:13;overflow:hidden}
+.bal::after{content:"";display:inline-block;width:2px;height:1em;background:#fff;margin-left:2px;vertical-align:-2px;animation:pisca 1s steps(1) infinite}
+.ent{margin:12px 14px 22px;border:1px solid #cfcfcf;border-radius:30px;padding:12px 18px;color:#646464;font-size:15px}
+@keyframes pisca{50%{opacity:0}}
+
+.rod{background:var(--noite);color:#fff;position:relative}
+.faixa{width:min(1140px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr);position:relative;top:-50px;background:#1b1f22;box-shadow:0 10px 30px #0006}
+.faixa p{padding:30px 34px;min-height:112px;display:grid;place-items:center;text-align:center;line-height:1.5;text-wrap:balance}
+.faixa p:nth-child(2){background:#24292d}
+.pes{width:min(940px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:100px 0 110px;align-items:center}
+.pes>div:first-child{display:grid;justify-items:center;gap:34px}
+.pes .marca{width:270px}
+.soc{display:flex;gap:15px}.soc a,.flut{border-radius:50%;display:grid;place-items:center}
+.soc a{width:46px;height:46px;background:var(--cinza);transition:background-color .2s}.soc a:hover{background:#7c7c7c}
+.soc svg,.flut svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.feed a{aspect-ratio:1;overflow:hidden;background:#000}.feed img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s,transform .5s var(--s)}
+.feed a:hover img,.feed a:focus-visible img{filter:none;transform:scale(1.06)}
+.siga{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:#fff!important;color:#000;border-radius:3px;text-decoration:none;font-weight:700;aspect-ratio:auto!important;margin-top:6px}
+.fim{background:#000;color:#fff;text-align:center;padding:24px 100px;min-height:71px}
+.flut{position:fixed;right:max(15px,env(safe-area-inset-right,0px));bottom:max(15px,env(safe-area-inset-bottom,0px));width:62px;height:62px;background:#fff;border:1px solid #bbb;box-shadow:0 4px 16px #0007;z-index:20;transition:transform .2s var(--s)}
+.flut svg{stroke:#000;width:28px;height:28px}.flut:hover{transform:scale(1.08)}
+
+dialog{border:0;padding:0;color:var(--noite)}dialog::backdrop{background:rgba(0,0,0,.6)}
+.x{position:absolute;top:0;right:0;width:48px;height:48px;border:0;background:var(--carvao);color:#fff;cursor:pointer;font-size:24px;line-height:1}
+#pop{width:min(800px,100% - 32px);background:var(--gelo);max-height:88dvh;overflow:auto}
+#pop .in{display:grid;grid-template-columns:1fr 1.15fr}
+#pop .in img{width:100%;height:100%;min-height:340px;object-fit:cover;filter:grayscale(1)}
+#pop .in div{padding:64px 40px 44px;display:grid;gap:18px;align-content:center;justify-items:start}
+#galeria{width:100%;max-width:none;height:100dvh;max-height:none;background:#0b0b0b;color:#fff;overflow:auto}
+#galeria header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,56px);padding-right:72px;position:sticky;top:0;background:#0b0b0b;z-index:2}
+#galeria header h2{font-size:clamp(22px,3vw,36px)}#galeria .x{position:fixed;z-index:3;background:#333;right:8px;top:12px}
+.mos{columns:4 240px;column-gap:14px;padding:0 clamp(16px,4vw,56px) 60px}
+.mos button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#222;cursor:zoom-in;break-inside:avoid}
+.mos img{width:100%;filter:grayscale(1);transition:filter .3s}.mos button:hover img,.mos button:focus-visible img{filter:none}
+.gr{position:fixed;inset:0;background:#000;z-index:5;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 16px 16px;gap:10px}
+.gr[hidden]{display:none}.gr img{width:100%;height:100%;object-fit:contain}
+.gr div{display:flex;justify-content:space-between;align-items:center;gap:14px}.gr button:not(.x){min-width:52px;min-height:48px;border:2px solid #fff;background:none;cursor:pointer;font-size:20px}
+
+@media(max-width:1100px){.cards{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .quadro{grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:40px}
+ .cont .quadro{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.sobre h2{font-size:clamp(26px,2.9vw,40px);margin:12px 0 18px}.port .fig img{height:660px}}
+@media(max-width:860px){
+ .text{padding:15px}h2{font-size:27px}
+ .olho{justify-content:center;text-align:center}.olho::before,.olho::after{display:none!important}
+ .hero .quadro{grid-template-columns:minmax(0,1fr);min-height:634px;padding:56px 20px;gap:34px;text-align:center;align-content:center;justify-items:center}
+ .hero .marca{order:2;width:200px}h1{font-size:28px}
+ .sobre,.port,.cont{text-align:center}
+ .sobre .w,.port .w{display:block;min-height:0;padding-top:60px}.sobre .txt{padding:0}
+ .sobre h2,.port h2{margin:10px 0 20px}.sobre .txt p.tx,.port .tx{margin-inline:auto}
+ .fig img,.sobre .fig img,.port .fig img{position:static;transform:none;margin:34px auto 0;height:auto;width:min(100%,360px);max-height:none}
+ .port .fig{margin-left:-20px}.port .fig img{margin-left:0;width:min(100%,380px)}
+ .port .w{display:flex;flex-direction:column}.port .txt{order:-1}
+ .serv{padding:20px 0}.painel{top:0;margin:0 auto;padding:20px}.cards{grid-template-columns:minmax(0,1fr)}
+ .locais{padding-block:70px}
+ .cont .quadro{grid-template-columns:minmax(0,1fr);padding:36px 12px 0;overflow:hidden}
+ form{padding:16px;gap:14px;text-align:left}form label{grid-column:1/-1}
+ .fone{height:430px;margin-top:20px}.cel{right:50%;translate:50% 0;top:0;width:min(84%,310px);height:620px}.conv{justify-content:flex-start}
+ .faixa{grid-template-columns:1fr;top:0;background:linear-gradient(#222,#8b8b8b);padding:30px;width:calc(100% - 40px);transform:translateY(-1px)}
+ .faixa p{background:#1b1f22}
+ .feed{width:min(100%,440px);margin-inline:auto}.rod{padding-top:50px}.pes{grid-template-columns:minmax(0,1fr);padding:80px 0 100px;gap:60px}
+ #pop .in{grid-template-columns:1fr}#pop .in img{height:190px;min-height:0}#pop .in div{padding:30px 22px 34px}
+ .fim{padding:24px 88px 24px 20px;text-align:left}
+ .mos{columns:2}
+}
+@media(min-width:600px) and (max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:40px}.sobre .fig img{width:min(100%,520px)}}
+@media(max-width:400px){.mos{columns:2 120px}}
+/* entradas do modelo: zoomIn, fadeInRight, fadeInLeft, fadeIn */
+.vai.zoom{animation:zoom 1s var(--s) backwards}.vai.dir{animation:dir 1s var(--s) backwards}.vai.esq{animation:esq 1s var(--s) backwards}.vai.ap{animation:ap 1s var(--s) backwards}
+.vai{animation-delay:var(--d,0s)!important}
+.esp{opacity:0}
+@keyframes zoom{from{opacity:0;transform:scale(.3)}}@keyframes dir{from{opacity:0;transform:translateX(100px)}}@keyframes esq{from{opacity:0;transform:translateX(-100px)}}@keyframes ap{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.janela{overflow-x:auto}html{scroll-behavior:auto}.esp{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<section class="text hero"><div class="quadro">
+  <img class="marca" data-e="zoom" src="assets/logo-branco.png" width="774" height="226" alt="InScope Serviços Audiovisuais">
+  <div data-e="dir"><p class="olho">INSCOPE - SERVIÇOS AUDIOVISUAIS.</p>
+    <h1>Seu evento no ar, do palco para qualquer tela.</h1>
+    <p class="tx">Produção audiovisual e experiências digitais em Florianópolis. Transmissões ao vivo, podcasts e filmes corporativos para o seu evento chegar também a quem está longe.</p>
+    <a class="btn claro" href="#contato">Entre em contato!</a></div>
+</div></section>
+
+<section class="sobre"><div class="w">
+  <div class="txt"><p class="olho">Câmeras, cabos, fita crepe e muito café.</p><h2>Produção audiovisual que viaja com o seu evento</h2>
+    <p class="tx">Somos uma produtora de Florianópolis. No Programa Nascer 2026, contratada pelo Sebrae/SC, a InScope assumiu as transmissões ao vivo das etapas pelo estado, com captação de imagens, gerenciamento de áudio e integração de avaliadores que participam remotamente.</p></div>
+  <div class="fig"><img data-e="ap" style="--d:.4s" src="assets/fig-camera.webp" width="1365" height="1300" alt="Câmera de vídeo da InScope montada no tripé"></div>
+</div></section>
+
+<section class="serv" aria-label="Serviços"><div class="w painel" data-e="esq"><ul class="cards" id="cards"></ul></div></section>
+
+<section class="locais"><div class="w">
+  <p class="olho">Conheça lugares e instituições do roteiro</p><h2>Marcas que aparecem na nossa estrada</h2>
+  </div>
+  <div class="janela" id="janela" role="group" aria-label="Marcas do roteiro do Programa Nascer"><ul class="trilho" id="trilho"><li><img src="assets/l-crio.png" width="420" height="94" loading="lazy" draggable="false" alt="CRIO, Centro de Inovação Criciúma"></li><li><img src="assets/l-agora.png" width="420" height="361" loading="lazy" draggable="false" alt="Ágora Tech Park"></li><li><img src="assets/l-senac.png" width="317" height="204" loading="lazy" draggable="false" alt="Senac"></li><li><img src="assets/l-nascer.png" width="344" height="118" loading="lazy" draggable="false" alt="Programa Nascer"></li><li><img src="assets/l-videira.png" width="420" height="157" loading="lazy" draggable="false" alt="Centro de Inovação Videira"></li><li><img src="assets/l-fapesc.png" width="155" height="46" loading="lazy" draggable="false" alt="Fapesc"></li><li><img src="assets/l-unesc.png" width="187" height="167" loading="lazy" draggable="false" alt="Unesc"></li><li><img src="assets/l-scti.png" width="160" height="172" loading="lazy" draggable="false" alt="SCTI, Secretaria de Estado da Ciência, Tecnologia e Inovação"></li></ul></div>
+  <div class="pontos"><button type="button" id="pz"></button></div>
+</section>
+
+<section class="port"><div class="w">
+  <div class="fig"><img data-e="ap" src="assets/fig-operador.webp" width="782" height="1300" loading="lazy" alt="Operador da InScope de costas, acompanhando a transmissão"></div>
+  <div class="txt"><p class="olho">Conheça um pouco mais dos nossos bastidores.</p><h2>Do Sul ao Extremo Oeste. Explore nosso portfólio.</h2>
+    <p class="tx">Montagem, mesa técnica, câmera, plateia e estrada. Veja os registros que a InScope publicou durante o Programa Nascer 2026.</p>
+    <button class="btn escuro" type="button" id="abreG">Acessar portfólio</button></div>
+</div></section>
+
+<section class="text cont" id="contato"><div class="quadro">
+  <div data-e="dir"><p class="olho">Queremos saber mais sobre o seu próximo evento.</p><h2>Entre em Contato!</h2>
+    <p class="tx">Preencha os campos, copie a mensagem e envie no direct do @inscope_av.</p>
+    <form id="f"><label class="tudo" for="nome"><span class="so">Nome</span><input id="nome" placeholder="Nome" autocomplete="name" maxlength="60" required></label>
+      <label for="mail"><span class="so">E-mail para contato</span><input id="mail" type="email" placeholder="E-mail para contato" autocomplete="email" maxlength="80"></label>
+      <label for="zap"><span class="so">Seu WhatsApp</span><input id="zap" type="tel" placeholder="Seu WhatsApp" autocomplete="tel" maxlength="25"></label>
+      <label class="tudo" for="txt"><span class="so">Mensagem</span><textarea id="txt" placeholder="Conte sobre o evento, a cidade e a data" maxlength="500"></textarea></label>
+      <button type="submit">Copiar mensagem</button><p id="aviso" role="status"></p></form></div>
+  <div class="fone" aria-hidden="true"><div class="cel" data-e="ap"><div class="ecra"><div class="st"><span>14:00</span><i></i></div><div class="cab"><div class="ava"><img src="assets/logo-preto.png" alt=""></div><div><b>InScope</b><span>inscope_av</span></div></div><div class="conv"><div class="dia">Sua mensagem</div><div class="bal" id="bal"></div></div><div class="ent">Mensagem...</div></div></div></div>
+</div></section>
+</main>
+
+<footer class="rod">
+  <div class="faixa"><p data-e="ap">Leve o seu evento para quem está longe.</p><p data-e="ap" style="--d:.2s">Grave conversas com som e imagem.</p><p data-e="ap" style="--d:.4s">Conte em filme a história da sua empresa.</p></div>
+  <div class="pes"><div><img class="marca" src="assets/logo-branco.png" width="774" height="226" alt="InScope Serviços Audiovisuais"><div class="soc"><a href="https://www.instagram.com/inscope_av/" target="_blank" rel="noopener" aria-label="Instagram da InScope"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/></svg></a><a href="https://ig.me/m/inscope_av" target="_blank" rel="noopener" aria-label="Direct da InScope"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></a></div></div>
+    <div class="feed"><a href="https://www.instagram.com/p/DfZrilPESLC/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Câmera no Ágora Tech Park"><img src="assets/p-c1.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/De-_mv-kRn3/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Participantes do Programa Nascer"><img src="assets/p-b3.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/DeqT9RZEYty/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Fachada do CRIO, Criciúma"><img src="assets/p-a1.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/DfZrilPESLC/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Microfones no case"><img src="assets/p-c17.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/De-_mv-kRn3/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Câmera e equipe nos bastidores"><img src="assets/p-b1.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/DeqT9RZEYty/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Monitor de campo com a grade de terços"><img src="assets/p-a5.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/DfZrilPESLC/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Arquibancada do Ágora Tech Park"><img src="assets/p-c9.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/De-_mv-kRn3/" target="_blank" rel="noopener" aria-label="Ver no Instagram: CDL Maravilha"><img src="assets/p-b6.webp" width="320" height="320" loading="lazy" alt=""></a><a href="https://www.instagram.com/p/DeqT9RZEYty/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Apresentação no CRIO"><img src="assets/p-a7.webp" width="320" height="320" loading="lazy" alt=""></a><a class="siga" href="https://www.instagram.com/inscope_av/" target="_blank" rel="noopener">Siga no Instagram!</a></div></div>
+  <div class="fim">InScope 2026 – Todos os direitos reservados.</div>
+</footer>
+<a class="flut" href="https://ig.me/m/inscope_av" target="_blank" rel="noopener" aria-label="Falar com a InScope no direct"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></a>
+
+<dialog id="pop" aria-labelledby="pt"><button class="x" type="button" aria-label="Fechar">×</button><div class="in"><img id="pi" alt=""><div><h2 id="pt"></h2><p id="pd"></p><a class="btn escuro" href="#contato" id="pa">Pedir orçamento</a></div></div></dialog>
+<dialog id="galeria" aria-labelledby="gt"><header><h2 id="gt">Portfólio</h2></header><button class="x" type="button" aria-label="Fechar portfólio">×</button><div class="mos" id="mos"></div>
+  <div class="gr" id="gr" hidden><button class="x" type="button" id="grx" aria-label="Voltar ao portfólio">×</button><img id="gi" alt=""><div><button type="button" id="ga" aria-label="Foto anterior">‹</button><span id="gl"></span><button type="button" id="gp" aria-label="Próxima foto">›</button></div></div></dialog>
+
+<script>
+const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)');
+/* entradas: a espera sempre termina por tempo, mesmo se a animação congelar */
+const els=[...document.querySelectorAll('[data-e]')];
+if('IntersectionObserver'in window&&!calmo.matches){
+  const mostra=e=>{if(!e.classList.contains('esp'))return;e.classList.remove('esp');e.classList.add('vai',e.dataset.e);setTimeout(()=>e.classList.remove('vai',e.dataset.e),1700)};
+  let vivo=false;const io=new IntersectionObserver(es=>{vivo=true;es.forEach(x=>{if(x.isIntersecting){mostra(x.target);io.unobserve(x.target)}})},{threshold:.06});
+  els.forEach(e=>{e.classList.add('esp');io.observe(e)});setTimeout(()=>{if(!vivo)els.forEach(mostra)},2500)}
+/* serviços */
+const S=[['Transmissões ao vivo','Seu evento assistido em qualquer lugar.','Imagem, áudio, slides e participantes remotos reunidos em um só sinal, do palco para a tela.'],
+['Podcasts','Conversas com som e imagem.','Gravação da sua conversa em áudio e vídeo, para a sua empresa publicar.'],
+['Filmes corporativos','Sua empresa contada em vídeo.','A história, as pessoas e o trabalho da sua empresa em um filme feito para o seu público.'],
+['Experiências digitais','O evento além da sala.','Formatos que aproximam do seu evento quem está em outro lugar.'],
+['Captação de imagens','Palco, plateia e tela.','Câmera posicionada para registrar quem apresenta, quem assiste e o que está na tela.'],
+['Gerenciamento de áudio','Cada voz no seu canal.','Microfones e som acompanhados da mesa técnica durante todo o evento.'],
+['Corte ao vivo','A imagem certa na hora certa.','Câmeras, slides e identidade visual do evento montados na mesma transmissão.'],
+['Participação remota','A banca pode estar em outra cidade.','Integração de convidados e avaliadores que participam a distância, como no Programa Nascer.']];
+S.forEach((s,i)=>{const l=document.createElement('li');l.className='card';
+  l.innerHTML=`<div class="vira"><div class="face"><img src="assets/sv${i+1}.webp" alt="" loading="lazy"><h3>${s[0]}</h3></div><div class="face tras"><p>${s[1]}</p><button type="button" aria-label="Saiba mais sobre ${s[0]}">Saiba mais!</button></div></div>`;
+  l.onclick=e=>{if(e.target.closest('button'))return;const v=!l.classList.contains('on');document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));l.classList.toggle('on',v)};
+  l.querySelector('button').onclick=()=>{$('pt').textContent=s[0];$('pd').textContent=s[2];$('pi').src=`assets/sv${i+1}.webp`;$('pa').onclick=()=>{$('pop').close();if(!$('txt').value.trim()){$('txt').value=`Quero um orçamento de ${s[0].toLowerCase()}.`;msg()}};$('pop').showModal()};
+  $('cards').append(l)});
+document.querySelectorAll('dialog>.x').forEach(x=>x.onclick=()=>x.parentNode.close());
+$('pop').onclick=e=>{if(e.target===$('pop'))$('pop').close()};
+/* faixa de marcas: três cópias, anda exatamente uma e recomeça no mesmo desenho */
+const tr=$('trilho'),J=$('janela'),orig=[...tr.children];let faixa=null,pausa=calmo.matches,sobre=false,vis=true,arr=null;
+for(let i=0;i<2;i++)orig.forEach(o=>{const c=o.cloneNode(true);c.setAttribute('aria-hidden','true');c.firstElementChild.alt='';tr.append(c)});
+tr.querySelectorAll('img').forEach(i=>i.loading='eager');
+const DUR=36000;
+const icone=()=>{$('pz').setAttribute('aria-label',pausa?'Retomar faixa de marcas':'Pausar faixa de marcas');$('pz').innerHTML=pausa?'<svg viewBox="0 0 14 14"><path d="M3 1l9 6-9 6z"/></svg>':'<svg viewBox="0 0 14 14"><path d="M2 1h4v12H2zM8 1h4v12H8z"/></svg>'};
+function toca(){if(!faixa)return;pausa||sobre||arr||!vis||document.hidden?faixa.pause():faixa.play()}
+function cria(){if(faixa){faixa.cancel();faixa=null}$('pz').hidden=calmo.matches;if(calmo.matches)return;
+  faixa=tr.animate([{transform:'translateX(0)'},{transform:`translateX(${-100/3}%)`}],{duration:DUR,iterations:Infinity,easing:'linear'});icone();toca()}
+cria();calmo.addEventListener('change',()=>{pausa=calmo.matches;cria()});
+$('pz').onclick=()=>{pausa=!pausa;icone();toca()};
+J.onpointerenter=e=>{if(e.pointerType==='mouse'){sobre=true;toca()}};J.onpointerleave=()=>{sobre=false;toca()};
+J.onpointerdown=e=>{if(!faixa||e.button)return;arr={x:e.clientX,t:faixa.currentTime||0};J.setPointerCapture(e.pointerId);J.classList.add('arr');toca()};
+J.onpointermove=e=>{if(!arr)return;const d=(arr.x-e.clientX)/(tr.offsetWidth/3)*DUR;faixa.currentTime=(((arr.t+d)%DUR)+DUR)%DUR};
+J.onpointerup=J.onpointercancel=()=>{arr=null;J.classList.remove('arr');toca()};
+document.addEventListener('visibilitychange',toca);
+if('IntersectionObserver'in window)new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;toca()}).observe(J);
+/* portfólio */
+const G=[{"f": "f_c1", "t": "Câmera no Ágora Tech Park", "w": 480, "h": 639}, {"f": "f_c2", "t": "Ágora Tech Park, Joinville", "w": 480, "h": 642}, {"f": "f_c3", "t": "Mesa de transmissão", "w": 480, "h": 442}, {"f": "f_c4", "t": "Auditório do Senac", "w": 480, "h": 363}, {"f": "f_c5", "t": "Câmera e plateia", "w": 480, "h": 616}, {"f": "f_c6", "t": "Câmera no palco e a turma reunida", "w": 480, "h": 269}, {"f": "f_c7", "t": "Tela do Programa Nascer", "w": 480, "h": 701}, {"f": "f_c8", "t": "Painel da câmera", "w": 480, "h": 466}, {"f": "f_c9", "t": "Arquibancada do Ágora Tech Park", "w": 480, "h": 336}, {"f": "f_c10", "t": "Retorno de vídeo no palco", "w": 480, "h": 624}, {"f": "f_c11", "t": "Arena amarela", "w": 480, "h": 641}, {"f": "f_c12", "t": "Palco do Senac", "w": 480, "h": 272}, {"f": "f_c13", "t": "Arquitetura do Ágora Tech Park", "w": 480, "h": 599}, {"f": "f_c14", "t": "Tela de retorno na sala", "w": 480, "h": 646}, {"f": "f_c15", "t": "Operador na mesa técnica", "w": 480, "h": 669}, {"f": "f_c16", "t": "Cabine de reunião", "w": 480, "h": 460}, {"f": "f_c17", "t": "Microfones no case", "w": 304, "h": 900}, {"f": "f_c18", "t": "Centro de Inovação Videira", "w": 480, "h": 343}, {"f": "f_c19", "t": "Equipe e cases ao fim da noite", "w": 480, "h": 604}, {"f": "f_a1", "t": "Fachada do CRIO, Criciúma", "w": 480, "h": 639}, {"f": "f_a2", "t": "Totem de boas-vindas do CRIO", "w": 345, "h": 900}, {"f": "f_a3", "t": "Plateia no CRIO e monitor de campo", "w": 480, "h": 771}, {"f": "f_a4", "t": "Mesa técnica no CRIO", "w": 480, "h": 605}, {"f": "f_a5", "t": "Monitor de campo com a grade de terços", "w": 480, "h": 601}, {"f": "f_a6", "t": "Tela de corte da transmissão", "w": 480, "h": 670}, {"f": "f_a7", "t": "Apresentação no CRIO", "w": 480, "h": 478}, {"f": "f_b1", "t": "Câmera e equipe nos bastidores", "w": 480, "h": 671}, {"f": "f_b2", "t": "Bancada de operação", "w": 480, "h": 259}, {"f": "f_b3", "t": "Participantes do Programa Nascer", "w": 480, "h": 296}, {"f": "f_b4", "t": "Operação na mesa técnica", "w": 480, "h": 591}, {"f": "f_b5", "t": "Auditório visto de cima", "w": 480, "h": 658}, {"f": "f_b6", "t": "CDL Maravilha", "w": 480, "h": 645}, {"f": "f_b7", "t": "Cena no monitor de campo", "w": 480, "h": 293}, {"f": "f_b8", "t": "Sala preparada para os pitches", "w": 480, "h": 640}, {"f": "f_b9", "t": "Câmera em posição", "w": 480, "h": 647}, {"f": "f_b10", "t": "Colagem Nascer 2026", "w": 480, "h": 383}];let gn=0;
+$('abreG').onclick=()=>{if(!$('mos').children.length)G.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ampliar: '+g.t);b.innerHTML=`<img src="assets/g/${g.f}-p.webp" width="${g.w}" height="${g.h}" loading="lazy" alt="">`;b.onclick=()=>abre(i);$('mos').append(b)});$('galeria').showModal();document.documentElement.style.overflow='hidden'};
+$('galeria').onclose=()=>{document.documentElement.style.overflow='';$('gr').hidden=true};
+function abre(i){gn=(i+G.length)%G.length;$('gi').src=`assets/g/${G[gn].f}.webp`;$('gi').alt=$('gl').textContent=G[gn].t;$('gr').hidden=false;$('mos').inert=true;if(!$('gr').contains(document.activeElement))$('grx').focus()}
+function volta(){$('gr').hidden=true;$('mos').inert=false;$('mos').children[gn].focus()}
+$('grx').onclick=volta;$('ga').onclick=()=>abre(gn-1);$('gp').onclick=()=>abre(gn+1);
+$('galeria').addEventListener('cancel',e=>{if(!$('gr').hidden){e.preventDefault();volta()}});
+$('galeria').onkeydown=e=>{if($('gr').hidden)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)abre(gn+d)};
+let gx=null;$('gi').addEventListener('touchstart',e=>{gx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('gi').addEventListener('touchend',e=>{if(gx===null)return;const d=e.changedTouches[0].clientX-gx;gx=null;if(Math.abs(d)>45)abre(gn+(d<0?1:-1))});
+/* contato: a mensagem aparece no celular enquanto a pessoa digita */
+let texto='';
+function msg(){const n=$('nome').value.trim(),m=$('mail').value.trim(),z=$('zap').value.trim(),t=$('txt').value.trim();
+  texto=`Olá, InScope!${n?` Aqui é ${n}.`:''}\n${t||'Quero conversar sobre a produção audiovisual do meu evento.'}${m?`\nE-mail: ${m}`:''}${z?`\nWhatsApp: ${z}`:''}`;$('bal').textContent=texto}
+$('f').oninput=msg;msg();
+$('f').onsubmit=async e=>{e.preventDefault();let ok=true;try{await navigator.clipboard.writeText(texto)}catch{ok=false}
+  $('aviso').innerHTML=(ok?'Mensagem copiada. ':'Não foi possível copiar sozinho. Selecione o texto abaixo e copie. ')+'<a href="https://ig.me/m/inscope_av" target="_blank" rel="noopener">Abrir direct</a>';
+  if(!ok){const p=document.createElement('p');p.style.cssText='white-space:pre-line;user-select:all';p.textContent=texto;$('aviso').append(p)}};
+</script>
+</body>
+</html>
